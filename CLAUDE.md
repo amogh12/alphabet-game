@@ -42,6 +42,7 @@ missing-game.html  / js/missing-game.js             🔠 Missing Letter
 shape-match-game.html / js/shape-match-game.js      🔶 Shape Match
 phonics-game.html    / js/phonics-game.js            🗣️  Sound It Out
 alphabet-explorer.html / js/alphabet-explorer.js    🔤 Alphabet Sounds
+bigsmall-game.html     / js/bigsmall-game.js        🔠 Big & Small (upper ↔ lowercase)
 ```
 
 ---
@@ -50,7 +51,7 @@ alphabet-explorer.html / js/alphabet-explorer.js    🔤 Alphabet Sounds
 
 | Section | Games |
 |---|---|
-| 🔤 Letters | ABC Game, Trace Words, Letter Sounds, First Letter, Spell It!, Missing Letter, Alphabet Sounds |
+| 🔤 Letters | ABC Game, Trace Words, Letter Sounds, Big & Small, First Letter, Spell It!, Missing Letter, Alphabet Sounds |
 | 📖 Reading | Sound It Out! |
 | 🔢 Numbers | Count & Tap, Pop the Number, Fill the Gap, More or Less |
 | 😊 Feelings | Feelings |
@@ -178,6 +179,7 @@ Each game has a unique `body.THEME-theme` that sets background gradients and `he
 | Shape Match | shape-match-theme | #8E44AD | #8E44AD |
 | Sound It Out | phonics-theme | #FF5722 | #FF5722 |
 | Alphabet Sounds | alphabet-explorer-theme | #7B1FA2 | #7B1FA2 |
+| Big & Small | bigsmall-theme | #00ACC1 | #00ACC1 |
 
 ### Answer button states
 ```css
@@ -256,4 +258,5 @@ Cards with an odd count in a grid auto-span full width via:
 | Sequence readout | Single utterance `nums.join(', ')` at rate=1.8; tile highlights at STEP=650ms independently |
 | Read It! (word-match) | Deleted — not useful; Sound It Out covers reading |
 | Sound It Out words | Own `PHONICS_WORDS` list (42 short-vowel CVC words) in phonics-game.js, not TRACE_WORDS. Each round: tap sounds, drag blend slider (tap arrow = auto-blend), word spoken + picture revealed, next word auto-loads. No picture-choice or scramble/build step — user prefers simple reading |
+| Big & Small | Rounds alternate BIG→find small / small→find BIG. 6 of 8 letters from DIFFERENT set (a b d e f g h i j l m n q r t y), 2 from look-the-same set. Rounds 1–3 avoid look-alike distractors; rounds 4–8 include 2 (b/d/p/q, m/n/u, i/l/j…) |
 | Capacitor/app store | Not started — ~3-4 weeks effort, main blocker is replacing Web Speech API with native TTS plugin |
