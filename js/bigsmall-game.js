@@ -1,5 +1,6 @@
 // Big & Small — match uppercase letters to their lowercase partners.
-// Rounds alternate: see BIG letter → find its small letter, then see small letter → find its BIG letter.
+// Every round: see the BIG letter she already knows → find its small (lowercase) letter.
+// Answers are always lowercase — the goal is learning lowercase, not practising uppercase.
 // Later rounds mix in look-alike letters (b/d/p/q, n/m/u, i/l/j…) so she learns to tell them apart.
 
 const ROUNDS = 8;
@@ -68,7 +69,7 @@ function nextQuestion() {
   hideTryAgainMsg(); hideHint();
 
   current = queue[roundNum];
-  direction = roundNum % 2 === 0 ? 'toSmall' : 'toBig';
+  direction = 'toSmall';
   document.getElementById('round').textContent = roundNum + 1;
 
   const upper = current.letter, lower = upper.toLowerCase();

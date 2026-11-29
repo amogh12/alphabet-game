@@ -258,5 +258,5 @@ Cards with an odd count in a grid auto-span full width via:
 | Sequence readout | Single utterance `nums.join(', ')` at rate=1.8; tile highlights at STEP=650ms independently |
 | Read It! (word-match) | Deleted — not useful; Sound It Out covers reading |
 | Sound It Out words | Own `PHONICS_WORDS` list (42 short-vowel CVC words) in phonics-game.js, not TRACE_WORDS. Each round: tap sounds, drag blend slider (tap arrow = auto-blend), word spoken + picture revealed, next word auto-loads. No picture-choice or scramble/build step — user prefers simple reading |
-| Big & Small | Rounds alternate BIG→find small / small→find BIG. 6 of 8 letters from DIFFERENT set (a b d e f g h i j l m n q r t y), 2 from look-the-same set. Rounds 1–3 avoid look-alike distractors; rounds 4–8 include 2 (b/d/p/q, m/n/u, i/l/j…) |
+| Big & Small | Every round shows BIG letter, child picks the small letter (answers always lowercase — parent wants lowercase only, no uppercase practice). 6 of 8 letters from DIFFERENT set (a b d e f g h i j l m n q r t y), 2 from look-the-same set. Rounds 1–3 avoid look-alike distractors; rounds 4–8 include 2 (b/d/p/q, m/n/u, i/l/j…) |
 | Capacitor/app store | Not started — ~3-4 weeks effort, main blocker is replacing Web Speech API with native TTS plugin |
