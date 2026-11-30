@@ -1200,32 +1200,35 @@ body.alphabet-explorer-theme {
 }
 body.alphabet-explorer-theme header h1 { color: #7B1FA2; text-shadow: 4px 4px 0 #CE93D8; }
 
-/* A-Z chip strip */
-#alpha-strip {
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
-  padding: 8px 4px 12px; margin-bottom: 10px;
-  scrollbar-width: none;
-}
-#alpha-strip::-webkit-scrollbar { display: none; }
-#alpha-chips {
-  display: flex; gap: 8px;
-  width: max-content; padding: 0 8px;
-}
-.alpha-chip {
-  width: 44px; height: 44px; border-radius: 50%;
-  border: none; cursor: pointer;
-  font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: white;
-  box-shadow: 0 4px 0 rgba(0,0,0,0.25);
+/* Screen 1: letter picker grid */
+#picker-screen { text-align: center; }
+#case-toggle {
+  font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: #7B1FA2;
+  background: white; border: 3px solid #CE93D8; border-radius: 50px;
+  padding: 6px 18px; margin-bottom: 12px; cursor: pointer; box-shadow: 0 4px 0 #CE93D8;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-  transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s;
-  flex-shrink: 0;
 }
-.alpha-chip:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.25); }
-.alpha-chip.active {
-  transform: scale(1.25) translateY(-3px);
-  box-shadow: 0 7px 0 rgba(0,0,0,0.3), 0 0 0 4px rgba(255,255,255,0.7);
-  z-index: 1; position: relative;
+#case-toggle:active { transform: translateY(3px); box-shadow: 0 1px 0 #CE93D8; }
+#letter-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 10px; max-width: 520px; margin: 0 auto 16px;
 }
+.letter-pick {
+  aspect-ratio: 1; border: none; border-radius: 20px; cursor: pointer; position: relative;
+  font-family: 'Fredoka One', cursive; font-size: clamp(2rem, 9vw, 2.6rem); color: white;
+  line-height: 1; padding-bottom: 6px;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s;
+  animation: pop 0.35s cubic-bezier(.34,1.56,.64,1) both;
+}
+.letter-pick:active { transform: translateY(4px); }
+.letter-pick.done::after {
+  content: '⭐'; position: absolute; top: -6px; right: -4px; font-size: 1.1rem;
+}
+
+/* Screen 2: single letter */
+#letter-screen { text-align: center; }
+#letter-screen[hidden], #picker-screen[hidden] { display: none; }
 
 /* Big letter card */
 #explorer-card {
@@ -1251,44 +1254,40 @@ body.alphabet-explorer-theme header h1 { color: #7B1FA2; text-shadow: 4px 4px 0 
   color: white; text-shadow: 4px 6px 0 rgba(0,0,0,0.2);
   line-height: 1;
 }
-#explorer-tap-hint {
-  font-family: 'Nunito', sans-serif; font-weight: 800;
-  font-size: 0.9rem; color: rgba(255,255,255,0.85);
-  margin-top: 4px;
-}
-
 /* Example word row */
 #explorer-example {
   text-align: center; margin-bottom: 20px;
   display: flex; flex-direction: column; align-items: center; gap: 4px;
 }
-#explorer-emoji { font-size: clamp(2.8rem, 12vw, 4.5rem); line-height: 1; }
 #explorer-word {
   font-family: 'Fredoka One', cursive;
   font-size: clamp(1.6rem, 7vw, 2.4rem);
   color: #555; letter-spacing: 0.06em;
 }
-#explorer-word span.first-letter { color: #7B1FA2; }
 
-/* Nav row */
-#explorer-nav {
-  display: flex; align-items: center; justify-content: center; gap: 20px;
+#explorer-prompt {
+  font-family: 'Fredoka One', cursive; font-size: clamp(1.3rem, 5.5vw, 1.7rem);
+  color: #7B1FA2; margin-bottom: 14px; min-height: 1.4em;
 }
-.nav-btn {
-  width: 60px; height: 60px; border-radius: 50%;
-  border: none; background: white; cursor: pointer;
-  font-size: 1.8rem; font-weight: 800; color: #555;
-  box-shadow: 0 6px 0 #ccc;
+#explorer-example.hidden-example { visibility: hidden; }
+#explorer-example.reveal { animation: pop 0.45s cubic-bezier(.34,1.56,.64,1); }
+#explorer-emoji {
+  background: none; border: none; cursor: pointer; padding: 0;
+  font-size: clamp(2.8rem, 12vw, 4.5rem); line-height: 1;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-  transition: transform 0.12s, box-shadow 0.12s;
 }
-.nav-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #ccc; }
-.nav-btn:disabled { opacity: 0.3; cursor: default; }
-#explorer-position {
-  font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: #aaa;
-  min-width: 70px; text-align: center;
+#explorer-word b { color: #7B1FA2; }
+#explorer-actions { display: flex; gap: 12px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+.explorer-btn {
+  font-family: 'Fredoka One', cursive; font-size: clamp(1.2rem, 5vw, 1.5rem);
+  border: none; border-radius: 50px; padding: 14px 24px; cursor: pointer; color: white;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s, box-shadow 0.1s;
 }
-
+.explorer-btn:active { transform: translateY(4px); }
+.explorer-btn.hear { background: #7B1FA2; box-shadow: 0 6px 0 #4A0072; }
+.explorer-btn.said { background: #F39C12; box-shadow: 0 6px 0 #B9770E; }
+.explorer-btn.pick { background: white; color: #7B1FA2; box-shadow: 0 5px 0 #CE93D8; font-size: 1.1rem; padding: 10px 22px; }
 .mode-card.alpha-explorer::before { background: #7B1FA2; }
 
 /* ════════════════════════════════

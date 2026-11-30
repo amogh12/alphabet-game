@@ -19,33 +19,34 @@
 
 <header>
   <h1>🔤 Alphabet Sounds</h1>
-  <p>Tap a letter to hear its sound!</p>
+  <p id="explorer-subtitle">Pick a letter!</p>
 </header>
 
 <div id="game">
 
-  <!-- A-Z strip — tap any letter to jump to it -->
-  <div id="alpha-strip">
-    <div id="alpha-chips"></div>
+  <!-- Screen 1: pick any letter -->
+  <div id="picker-screen">
+    <button id="case-toggle" aria-label="Switch big and small letters">ABC</button>
+    <div id="letter-grid"></div>
   </div>
 
-  <!-- Big letter card -->
-  <div id="explorer-card" role="button" aria-label="Tap to hear sound">
-    <div id="explorer-letter"></div>
-    <div id="explorer-tap-hint">Tap me!</div>
-  </div>
+  <!-- Screen 2: one letter — try saying it first, then hear it -->
+  <div id="letter-screen" hidden>
+    <div id="explorer-card">
+      <div id="explorer-letter"></div>
+    </div>
+    <div id="explorer-prompt">Can you say its sound? 🗣️</div>
 
-  <!-- Example word -->
-  <div id="explorer-example">
-    <span id="explorer-emoji"></span>
-    <span id="explorer-word"></span>
-  </div>
+    <div id="explorer-example" class="hidden-example" aria-live="polite">
+      <button id="explorer-emoji" aria-label="Say the word"></button>
+      <span id="explorer-word"></span>
+    </div>
 
-  <!-- Navigation arrows -->
-  <div id="explorer-nav">
-    <button id="prev-btn" class="nav-btn" aria-label="Previous letter">&#8592;</button>
-    <div id="explorer-position"></div>
-    <button id="next-btn" class="nav-btn" aria-label="Next letter">&#8594;</button>
+    <div id="explorer-actions">
+      <button id="hear-btn" class="explorer-btn hear">🔊 Hear it</button>
+      <button id="said-btn" class="explorer-btn said">⭐ I said it!</button>
+    </div>
+    <button id="pick-btn" class="explorer-btn pick">🔤 Pick another letter</button>
   </div>
 
 </div>
