@@ -1,6 +1,6 @@
 // Alphabet Sounds — pick any letter, try saying its sound, then tap to hear it.
-// Screen 1: grid of all 26 letters (lowercase by default, ABC toggle for capitals).
-// Screen 2: the chosen letter, silent at first so she can try the sound herself.
+// Screen 1: grid of all 26 letters (capitals by default, abc toggle for lowercase).
+// Screen 2: the chosen letter as a big + small pair ("A a"), silent at first so she can try the sound herself.
 //           "Hear it" plays the phonics sound and reveals a picture word;
 //           "I said it!" celebrates her try. Letters she has practised get a ⭐ on the grid.
 
@@ -8,7 +8,7 @@ const TILE_COLORS = ['#FF6B6B','#FF8C42','#5CB85C','#2E86C1','#8E44AD','#E91E8C'
 const DONE_KEY = 'alphabetSoundsDone';
 
 let currentIndex = 0;
-let upperCase = false;
+let upperCase = true;     // grid shows capitals (the ones she knows); the letter card shows both
 let doneLetters = new Set();
 
 try { doneLetters = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]')); } catch (e) {}
@@ -82,7 +82,9 @@ function openLetter(index) {
   const card = document.getElementById('explorer-card');
   card.style.background = color;
   card.style.boxShadow = `0 10px 0 ${darken(color)}`;
-  document.getElementById('explorer-letter').textContent = showLetter(item.letter);
+  // big + small together: "A a"
+  document.getElementById('explorer-letter').innerHTML =
+    `<span>${item.letter.toUpperCase()}</span><span>${item.letter.toLowerCase()}</span>`;
   card.classList.remove('card-bounce'); void card.offsetWidth; card.classList.add('card-bounce');
 
   document.getElementById('explorer-prompt').textContent = 'Can you say its sound? 🗣️';

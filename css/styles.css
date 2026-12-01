@@ -1232,7 +1232,7 @@ body.alphabet-explorer-theme header h1 { color: #7B1FA2; text-shadow: 4px 4px 0 
 
 /* Big letter card */
 #explorer-card {
-  width: min(220px, 60vw); height: min(220px, 60vw);
+  width: min(300px, 82vw); height: min(220px, 60vw);
   margin: 0 auto 16px;
   border-radius: 32px; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -1250,9 +1250,10 @@ body.alphabet-explorer-theme header h1 { color: #7B1FA2; text-shadow: 4px 4px 0 
 }
 #explorer-letter {
   font-family: 'Fredoka One', cursive;
-  font-size: clamp(5rem, 22vw, 9rem);
+  font-size: clamp(4.5rem, 20vw, 8rem);
   color: white; text-shadow: 4px 6px 0 rgba(0,0,0,0.2);
   line-height: 1;
+  display: flex; align-items: baseline; gap: 0.25em;
 }
 /* Example word row */
 #explorer-example {
